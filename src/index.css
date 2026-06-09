@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ios-bg: #fafafa;
+  --color-ios-surface: #ffffff;
+  --color-ios-blue: #007aff;
+  --color-ios-blue-hover: #005bb5;
+  --color-ios-text: #171717;
+  --color-ios-text-secondary: #737373;
+  --color-ios-border: #e5e5e5;
+}
+
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #fafafa;
+    color: #171717;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .tiptap-wrapper a,
+  .tiptap-wrapper a *,
+  .smooard-link-pill,
+  .smooard-link-pill * {
+    background-color: transparent !important;
+    padding: 0 !important;
+    color: #007aff !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease;
+  }
+  .tiptap-wrapper a::after,
+  .smooard-link-pill::after {
+    content: " ↗";
+    font-size: 0.9em;
+    opacity: 0.7;
+    display: inline-block;
+    margin-left: 1px;
+    text-decoration: none !important;
+    transition: color 0.15s ease;
+  }
+  
+  /* Prevent arrow in the middle if links are split into multiple adjacent tags */
+  .tiptap-wrapper a.hide-arrow::after,
+  .smooard-link-pill.hide-arrow::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .tiptap-wrapper a:hover,
+  .tiptap-wrapper a:hover *,
+  .smooard-link-pill:hover,
+  .smooard-link-pill:hover * {
+    color: #005bb5 !important;
+  }
+
+  button,
+  [role="button"],
+  [type="button"],
+  [type="submit"],
+  a[href],
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
+
+  /* ═══════════════════════════════════
+     Global Keyboard Accessibility
+     ═══════════════════════════════════ */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  
+  :focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  
+  /* Make sure our custom rounded elements look good when focused */
+  .rounded-xl:focus-visible { border-radius: 12px; }
+  .rounded-lg:focus-visible { border-radius: 8px; }
+  .rounded-md:focus-visible { border-radius: 6px; }
+  .rounded-sm:focus-visible { border-radius: 4px; }
+  .rounded-full:focus-visible { border-radius: 9999px; }
+}
+
+/* ═══════════════════════════════════
+   React Flow Overrides
+   ═══════════════════════════════════ */
+
+.react-flow__edge-path { stroke: #171717; stroke-width: 2; transition: stroke-width 0.2s ease; }
+.react-flow__edge:hover .react-flow__edge-path { stroke-width: 3; stroke: #000; cursor: pointer; }
+.react-flow__connection-line { stroke: #171717; stroke-width: 2; }
+
+.react-flow__handle {
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  border: 2.5px solid #171717 !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.react-flow__handle:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+}
+
+.react-flow__node-note {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* ═══════════════════════════════════
+   TipTap Editor Styles
+   ═══════════════════════════════════ */
+
+.tiptap-wrapper {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.preview-content {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+.preview-content p {
+  margin: 0 0 0.25em 0 !important;
+}
+.preview-content h1, .preview-content h2, .preview-content h3 {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  margin: 0.25em 0 !important;
+}
+.preview-content ul, .preview-content ol {
+  padding-left: 14px !important;
+  margin: 0.25em 0 !important;
+}
+.preview-content li {
+  margin-bottom: 0.1em !important;
+}
+.preview-content .smooard-task-item {
+  margin-bottom: 0 !important;
+  gap: 0.3rem !important;
+}
+.preview-content .smooard-task-item > label {
+  margin-top: 2px !important;
+}
+.preview-content .smooard-task-item > label input[type="checkbox"] {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.tiptap-wrapper .is-editor-empty::before {
+  color: #a3a3a3;
+  font-style: normal;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.tiptap-wrapper .tiptap { outline: none; padding-bottom: 20vh; }
+.tiptap-wrapper .tiptap:focus-visible { outline: none !important; }
+.preview-content .tiptap { padding-bottom: 0 !important; }
+
+.tiptap-wrapper .tiptap p.is-editor-empty:first-child::before {
+  color: #a3a3a3;
+  font-size: 1.1rem;
+}
+
+.tiptap-wrapper .tiptap h1 { font-size: 1.85rem; font-weight: 700; margin: 1rem 0 0.5rem; color: #171717; line-height: 1.2; letter-spacing: -0.02em; }
+.tiptap-wrapper .tiptap h2 { font-size: 1.45rem; font-weight: 600; margin: 0.8rem 0 0.4rem; color: #171717; line-height: 1.3; letter-spacing: -0.01em; }
+.tiptap-wrapper .tiptap h3 { font-size: 1.15rem; font-weight: 600; margin: 0.6rem 0 0.2rem; color: #171717; }
+.tiptap-wrapper .tiptap p { margin: 0 0 0.4rem; line-height: 1.7; color: #262626; }
+
+/* Selection formatting toolbar (BubbleMenu) */
+.bubble-menu {
+  backdrop-filter: blur(8px);
+  background: rgba(23, 23, 23, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.smooard-inline-code {
+  background: #f5f5f5;
+  color: #eb5757;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+/* Bullet & Ordered Lists */
+.tiptap-wrapper .tiptap ul.smooard-bullet-list { list-style: disc; padding-left: 1.5rem; margin: 0.4rem 0; }
+.tiptap-wrapper .tiptap ul.smooard-bullet-list li { margin-bottom: 0.2rem; }
+.tiptap-wrapper .tiptap ul.smooard-bullet-list li p { margin: 0; }
+.tiptap-wrapper .tiptap ul.smooard-bullet-list ul { list-style: circle; padding-left: 1.5rem; }
+
+.tiptap-wrapper .tiptap ol.smooard-ordered-list { list-style: decimal; padding-left: 1.5rem; margin: 0.4rem 0; }
+.tiptap-wrapper .tiptap ol.smooard-ordered-list li { margin-bottom: 0.2rem; }
+.tiptap-wrapper .tiptap ol.smooard-ordered-list li p { margin: 0; }
+
+/* Task List */
+.tiptap-wrapper .tiptap ul.smooard-task-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.tiptap-wrapper .tiptap li.smooard-task-item { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.4rem; }
+.tiptap-wrapper .tiptap li.smooard-task-item > label { display: flex; align-items: center; margin-top: 4px; flex-shrink: 0; }
+
+.tiptap-wrapper .tiptap li.smooard-task-item > label input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 17px; height: 17px;
+  border: 1.5px solid #d4d4d4; border-radius: 50%;
+  background-color: #fff; cursor: pointer;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 65%;
+  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  margin: 0;
+}
+.tiptap-wrapper .tiptap li.smooard-task-item > label input[type="checkbox"]:hover { border-color: #a3a3a3; }
+.tiptap-wrapper .tiptap li.smooard-task-item > label input[type="checkbox"]:checked {
+  background-color: #3b82f6; border-color: #3b82f6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+}
+.tiptap-wrapper .tiptap li.smooard-task-item > div { flex: 1; transition: opacity 0.2s; }
+.tiptap-wrapper .tiptap li.smooard-task-item[data-checked="true"] > div p {
+  text-decoration: line-through; color: #a3a3a3; opacity: 0.7;
+}
+
+
+/* Blockquote */
+.tiptap-wrapper .tiptap blockquote.smooard-blockquote {
+  border-left: 3px solid #171717;
+  padding-left: 1.2rem;
+  margin: 1rem 0;
+  color: #525252;
+  font-style: italic;
+  font-size: 1.1em;
+}
+
+/* Horizontal rule */
+.tiptap-wrapper .tiptap hr {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 2rem 0;
+}
+
+/* Images */
+.tiptap-wrapper .tiptap img.smooard-image {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 1rem 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid #e5e5e5;
+}
